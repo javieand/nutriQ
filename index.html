@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          const theme = localStorage.getItem("calorietrack-theme") || "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <title>NutriQ</title>
+  </head>
+  <body>
+    <main>
+      <div class="header">
+        <h1>NutriQ</h1>
+        <label class="theme-toggle" title="Toggle dark mode">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="container">
+        <form id="calorietrack-form">
+          <label for="budget">Budget</label>
+          <input
+            type="number"
+            min="0"
+            id="budget"
+            placeholder="Daily calorie budget"
+            required
+          />
+          <div id="categories-container"></div>
+          <div class="controls">
+            <button type="button" id="add-category">+ Add Category</button>
+          </div>
+          <div id="form-error" class="form-error hide" role="alert"></div>
+          <div>
+            <button type="submit">Calculate Remaining Calories</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </form>
+        <div id="output" class="output hide"></div>
+      </div>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
